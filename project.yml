@@ -60,7 +60,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "6"
         # Set to the PostHog project API key (write-only ingestion key) to send anonymous analytics.
         POSTHOG_API_KEY: ""
   # UI tests that capture App Store screenshots from the real app. Run with

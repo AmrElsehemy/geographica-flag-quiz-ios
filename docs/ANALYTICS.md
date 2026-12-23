@@ -14,7 +14,9 @@ which adds the common fields (`install_id`, `session_id`, `seq`, `ts`, `app_vers
 PostHog Cloud EU project. Debug builds also write them to the device log (`LoggingAnalyticsClient`).
 
 - The PostHog project key comes from the `POSTHOG_API_KEY` build setting in `project.yml` (empty in the
-  repo, so nothing is sent until it is set).
+  repo). While it is empty analytics is off entirely: nothing is recorded or sent, and Settings hides the
+  sharing switch. Before setting it, declare Product Interaction in `App/PrivacyInfo.xcprivacy` and update
+  App Privacy and the privacy policy.
 - No analytics SDK is linked. Events are anonymous: random install id, no person profiles, no
   IP-derived location, no IDFA (so no tracking prompt). Turning the switch off stops sending at once.
 - The pipeline emits `first_open`, `session_start` and `session_end` (`duration_s`, `levels_completed`);
