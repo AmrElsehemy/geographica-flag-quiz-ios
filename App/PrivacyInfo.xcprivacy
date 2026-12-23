@@ -2,26 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- No tracking and no ad SDK in version 1.0. Anonymous gameplay events (product interaction) are sent to PostHog for analytics while the player leaves "Share anonymous usage data" on; they carry a random install id, are not linked to the player and are not used for tracking. No analytics SDK is linked. -->
+	<!-- The app itself does not track people or collect data off the device. Version 1.0 ships with no ad or analytics SDKs. Analytics is off while POSTHOG_API_KEY is empty: before setting it, declare Product Interaction here, and update App Privacy and the privacy policy. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array>
-		<dict>
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
-			</array>
-		</dict>
-	</array>
+	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<!-- Saves progress, settings and the score queue with UserDefaults, on this device only. -->

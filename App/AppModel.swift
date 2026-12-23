@@ -77,6 +77,9 @@ final class AppModel {
         analyticsSharing = enabled
     }
 
+    /// False when this build has no analytics key; the sharing switch is hidden then.
+    var analyticsAvailable: Bool { analyticsPipeline != nil }
+
     /// Counts a finished stop or daily toward the current session's `session_end.levels_completed`.
     func noteLevelCompleted() { analyticsPipeline?.noteLevelCompleted() }
 

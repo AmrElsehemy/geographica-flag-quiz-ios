@@ -7,11 +7,13 @@ import UIKit
 /// Builds the app's analytics pipeline (GameTimeKit's `AnalyticsPipeline`): events are kept in
 /// `Application Support/FlagTrek/events.jsonl` and, while the player leaves sharing on (the default;
 /// Settings has the switch), sent anonymously to the studio's PostHog project. A build without
-/// `PostHogAPIKey` in its Info.plist sends nothing.
+/// `PostHogAPIKey` in its Info.plist has no pipeline: it records and sends nothing.
 enum FlagTrekAnalytics {
     @MainActor
-    static func makePipeline(bundle: Bundle = .main) -> AnalyticsPipeline {
+    static func makePipeline(bundle: Bundle = .main) -> AnalyticsPipeline? {
         let info = bundle.infoDictionary ?? [:]
+        // No key: analytics is off entirely, so nothing is recorded and Settings shows no sharing switch.
+        guard let configuration = PostHogConfiguration(infoDictionary: info) else { return nil }
         let context = AnalyticsPipeline.Context(
             game: FlagQuizEvent.gameID,
             appVersion: info["CFBundleShortVersionString"] as? String ?? "?",
@@ -22,12 +24,10 @@ enum FlagTrekAnalytics {
             schemaVersion: Int(FlagQuizEvent.schemaVersion) ?? 1
         )
         var clients: [any AnalyticsClient] = []
-        if let configuration = PostHogConfiguration(infoDictionary: info) {
-            clients.append(PostHogAnalyticsClient(
-                configuration: configuration,
-                queueFileURL: PostHogAnalyticsClient.standardQueueURL(directory: "FlagTrek")
-            ))
-        }
+        clients.append(PostHogAnalyticsClient(
+            configuration: configuration,
+            queueFileURL: PostHogAnalyticsClient.standardQueueURL(directory: "FlagTrek")
+        ))
         #if DEBUG
         clients.append(LoggingAnalyticsClient())
         #endif
